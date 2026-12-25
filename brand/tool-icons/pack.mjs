@@ -3,8 +3,8 @@
 // tool, named after the tool, with the colors baked in, for light and dark themes.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { COLORS, SETS, svg, tidy } from "./icons.mjs";
-import { fineSet } from "./fine-line.mjs";
+import { SETS, svg, tidy } from "./icons.mjs";
+import { fineSet, SOLID_COLORS } from "./fine-line.mjs";
 import model from "./set-c-model.mjs";
 import view from "./set-c-view.mjs";
 import more from "./set-c-more.mjs";
@@ -20,7 +20,7 @@ for (const theme of ["light", "dark"]) {
   mkdirSync(join(out, theme), { recursive: true });
   for (const [id, inner] of Object.entries(solid)) {
     if (SKIP.has(id)) continue;
-    const file = svg(inner.replace(/var\(--ic-(\w+)\)/g, (_, c) => COLORS[theme][c]), ' width="24" height="24"');
+    const file = svg(inner.replace(/var\(--ic-(\w+)\)/g, (_, c) => SOLID_COLORS[theme][c]), ' width="24" height="24"');
     writeFileSync(join(out, theme, `${APP_ID[id] ?? id}.svg`), file + "\n");
   }
 }

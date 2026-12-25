@@ -1,22 +1,22 @@
 /* ---------- color tool icons (brand/tool-icons) ---------- */
 
 :root {
-  --ic-navy: #16294d;
-  --ic-cyan: #27b4dc;
-  --ic-pale: #cfe5f6;
-  --ic-red: #e0393e;
+  --ic-navy: #0d1b38;
+  --ic-cyan: #66d3f0;
+  --ic-pale: #e2f4fd;
+  --ic-red: #ef4a4f;
   --ic-white: #ffffff;
-  --ic-green: #2a9461;
+  --ic-green: #3bb578;
 }
 
 /* on dark themes pale blue draws the outlines and navy fills */
 :root[data-dark="1"] {
-  --ic-navy: #cfe5f6;
-  --ic-cyan: #2ab6e0;
-  --ic-pale: #2c4a7c;
+  --ic-navy: #eef7ff;
+  --ic-cyan: #14789e;
+  --ic-pale: #22406e;
   --ic-red: #ff5a5f;
-  --ic-white: #16294d;
-  --ic-green: #4fd08a;
+  --ic-white: #0f1c36;
+  --ic-green: #2e9d66;
 }
 
 /* a wash and a ring for the selected tool: a solid accent fill hides the icons.

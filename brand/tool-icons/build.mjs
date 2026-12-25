@@ -3,7 +3,7 @@
 // (app/src/toolicons.ts), which keeps the --ic-* variables so skins can recolor.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { COLORS, SETS, svg, tidy } from "./icons.mjs";
-import { fineSet } from "./fine-line.mjs";
+import { fineSet, SOLID_COLORS } from "./fine-line.mjs";
 import model from "./set-c-model.mjs";
 import view from "./set-c-view.mjs";
 
@@ -15,7 +15,7 @@ for (const [dir, icons] of Object.entries({ a: SETS.a.icons, b: SETS.b.icons, c:
   const out = new URL(`./${dir}/`, import.meta.url);
   mkdirSync(out, { recursive: true });
   for (const [id, inner] of Object.entries(icons)) {
-    writeFileSync(new URL(`${id}.svg`, out), svg(inner.replace(/var\(--ic-(\w+)\)/g, (_, c) => COLORS.light[c])) + "\n");
+    writeFileSync(new URL(`${id}.svg`, out), svg(inner.replace(/var\(--ic-(\w+)\)/g, (_, c) => (dir === "c" ? SOLID_COLORS : COLORS).light[c])) + "\n");
   }
 }
 

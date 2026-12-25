@@ -6,11 +6,12 @@ import { COLORS, SETS, svg, tidy } from "./icons.mjs";
 import { fineSet, SOLID_COLORS } from "./fine-line.mjs";
 import model from "./set-c-model.mjs";
 import view from "./set-c-view.mjs";
+import more from "./set-c-more.mjs";
 
 // the names in the original brief → the app's tool ids
 const APP_ID = { eraser: "erase", pencil: "line", rectangle: "rect", push_pull: "push", paint_bucket: "paint", tape_measure: "tape", look_around: "lookaround", ai_render: null };
 
-const solid = fineSet({ ...SETS.c.icons, ...tidy(model), ...tidy(view) });
+const solid = fineSet({ ...SETS.c.icons, ...tidy(model), ...tidy(view), ...tidy(more) });
 for (const [dir, icons] of Object.entries({ a: SETS.a.icons, b: SETS.b.icons, c: solid })) {
   const out = new URL(`./${dir}/`, import.meta.url);
   mkdirSync(out, { recursive: true });

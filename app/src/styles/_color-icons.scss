@@ -1,0 +1,28 @@
+/* ---------- color tool icons (brand/tool-icons) ---------- */
+
+:root {
+  --ic-navy: #16294d;
+  --ic-cyan: #27b4dc;
+  --ic-pale: #cfe5f6;
+  --ic-red: #e0393e;
+  --ic-white: #ffffff;
+  --ic-green: #2a9461;
+}
+
+/* on dark themes pale blue draws the outlines and navy fills */
+:root[data-dark="1"] {
+  --ic-navy: #cfe5f6;
+  --ic-cyan: #2ab6e0;
+  --ic-pale: #2c4a7c;
+  --ic-red: #ff5a5f;
+  --ic-white: #16294d;
+  --ic-green: #4fd08a;
+}
+
+/* a wash and a ring for the selected tool: a solid accent fill hides the icons.
+   Cassette Deck and Blueprint have their own dark selected looks. */
+:root:not([data-skin="cassette"], [data-skin="blueprint"]) .tool.on {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}

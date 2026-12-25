@@ -1,5 +1,6 @@
 // Small stroke icons, drawn for SketchCraft (24px grid, 1.6 stroke).
 import type { ReactNode } from "react";
+import { TOOL_ICONS } from "./toolicons";
 
 const Svg = ({ children, size = 20 }: { children: ReactNode; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
@@ -14,7 +15,7 @@ export const Logo = () => (
   </svg>
 );
 
-export const Icons = {
+const LineIcons = {
   select: () => (
     <Svg>
       <path d="M5 3.5 18 10l-6 1.6L9.6 18z" />
@@ -511,3 +512,14 @@ export const Icons = {
     </Svg>
   ),
 };
+
+/** The color tool icons (brand/tool-icons), drawn with the skin's --ic-* variables. */
+const ColorIcons = Object.fromEntries(
+  Object.entries(TOOL_ICONS).map(([id, inner]) => [
+    id,
+    () => <svg width={20} height={20} viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: inner }} />,
+  ]),
+);
+
+/** Tools are in color; the small controls (eye, lock, undo…) stay line icons. */
+export const Icons: typeof LineIcons = { ...LineIcons, ...ColorIcons };

@@ -17,6 +17,7 @@ sits alongside most of the Craft family (engraved animals on saturated tiles).
 | `favicon.svg` | The 16-32 px cut: flat shapes, a steep pencil (flat, it reads as a duck's bill) |
 | `logo.svg` | Mark and wordmark |
 | `banner.svg`, `banner.png` | README header |
+| `tool-icons/` | Tool icon sources. `c/` is the Solid set the app uses; `a/` and `b/` are the other candidates. After editing: `node brand/tool-icons/build.mjs` |
 
 After changing `beaver.py`, regenerate the PNGs:
 

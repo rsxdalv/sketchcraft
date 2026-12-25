@@ -7,6 +7,9 @@ What changed in each SketchCraft release, newest first. The format follows
 ## [Unreleased]
 
 ### Changed
+- **Color tool icons.** The toolbar, the tool search, the build tiles and the
+  cursor badge use a new solid color set that follows light and dark themes. The
+  selected tool shows a wash and a ring instead of a solid fill.
 - **Blueprint trace reads scans far better.** On our test scans it now finds every staircase (it found about one in three),
   almost every door it reports is a door, and it sees more of the windows. Outside walls thicker than about 27 cm are found,
   with thin partitions beside them, and a room's name or a door's leaf is no longer taken for a wall (#530).
